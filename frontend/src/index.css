@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --vf-bg: #0b0f17;
+    --vf-surface: #111827;
+    --vf-surface-elevated: #161f30;
+    --vf-border: rgba(255, 255, 255, 0.08);
+    --vf-accent-indigo: #6366f1;
+    --vf-accent-cyan: #06b6d4;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #0b0f17;
+    color: #f1f5f9;
+    font-family:
+      "Inter",
+      "PingFang SC",
+      "Noto Sans CJK SC",
+      "Microsoft YaHei",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+  }
+
+  /* Custom slim scrollbars for dark technical workbench */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.38);
+  }
+}
+
+/* Subtle workbench grid background */
+.vf-dot-grid {
+  background-color: #0b0f17;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.vf-panel {
+  background-color: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vf-panel-elevated {
+  background-color: #161f30;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes vf-dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.vf-edge-animated {
+  stroke-dasharray: 6 6;
+  animation: vf-dash-flow 0.9s linear infinite;
+}
